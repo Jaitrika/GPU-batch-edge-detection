@@ -1,0 +1,23 @@
+Installation
+============
+
+1. Requirements
+   - An NVIDIA GPU with a working driver (`nvidia-smi` must work).
+   - CUDA Toolkit 11 or newer, which includes nvcc and the NPP libraries
+     (libnppc, libnppicc, libnppif, libnppial, libnppitc).
+   - make, git and a C++17 host compiler (g++ 7 or newer).
+   - Optional, for `make lint`: clang-format and cpplint
+     (`pip install cpplint clang-format`).
+
+2. Make sure nvcc is on PATH, for example:
+     export PATH=/usr/local/cuda/bin:$PATH
+     export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+
+3. Fetch the data (500 JPEGs into data/):
+     scripts/get_data.sh
+
+4. Build:
+     make
+
+5. Run everything and record results in results/:
+     ./run.sh
