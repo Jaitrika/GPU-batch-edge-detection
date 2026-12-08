@@ -96,16 +96,23 @@ second and (with `--verify`) differing pixels.
 
 ## Results
 
-TODO: fill in from `results/run_*.log` after the lab run. Do not edit by hand
-before real logs exist.
+Lab run on an **NVIDIA L4** (driver 560.28.03), CUDA runtime 11.3, NPP 11.3.3,
+threshold 100, all 500 BSDS500 images (77.20 megapixels) in one run per
+backend. Source: `results/run_*.log`, `results/timings_*.csv`,
+`results/nvidia_smi.txt`. Averages exclude image 1 (warm-up).
 
-| Backend | Images | Failed | Megapixels | GPU avg ms/img | Images/s | Differing pixels |
-|---------|--------|--------|------------|----------------|----------|------------------|
-| cuda    | TODO   | TODO   | TODO       | TODO           | TODO     | -                |
-| npp     | TODO   | TODO   | TODO       | TODO           | TODO     | -                |
-| verify  | TODO   | TODO   | TODO       | TODO           | TODO     | TODO             |
+| Run | Processed | Failed | GPU avg ms/img | GPU total ms (incl. warm-up) | Wall avg ms/img | Images/s | Differing pixels |
+|-----|-----------|--------|----------------|------------------------------|-----------------|----------|------------------|
+| `--backend cuda` | 500 | 0 | 0.017 | 152.53 | 5.685 | 175.9 | - |
+| `--backend npp`  | 500 | 0 | 0.041 | 250.44 | 5.717 | 174.9 | - |
+| `--verify`       | 500 | 0 | 0.016 | 89.66  | 5.992 | 166.9 | **0** in 0 of 500 images |
 
-GPU: TODO (see `results/nvidia_smi.txt`).
+Per-stage averages for the `cuda` run (ms/img): load 1.549, upload 0.070,
+GPU compute 0.017, download 0.134, save 3.909. Saving PNGs is about 69% of the
+time per image; the GPU work is under 1%. Device buffers were allocated twice
+(481x321, then grown once for the first 321x481 image).
+
+Sample inputs and both backends' edge maps: `results/samples/`.
 
 ## Credits
 
